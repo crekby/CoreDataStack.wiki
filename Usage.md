@@ -1,0 +1,1 @@
+This chapter shows code examples for using CoreDataStack framework
