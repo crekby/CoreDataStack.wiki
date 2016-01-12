@@ -10,3 +10,17 @@ In this case you should know one simple rule: **Both context must be linked with
 Use this method to simple initialisation, pass your model, store name and type, and the rest will be done for you. Method creates and initialise contexts by default.
 
 `- (instancetype)initWithModel:(NSManagedObjectModel *)model storeName:(NSString *)storeName storeType:(NSString *)storeType`
+
+***
+
+### Operation executions
+
+You have several chooses for executing operations, you can execute blocks separately in main thread context or background thread context, as a block parameter you get respective context:
+
+`- (void)executeOperation:(void (^)(NSManagedObjectContext *context))backgroundOperation`
+
+`- (void)executeMainThreadOperation:(void (^)(NSManagedObjectContext *context))mainThreadOperation`
+
+Or you can execute first operation in a background thread context and pass results to main context with next method, as background block parameter you get background context, and you should return NSArray of result or nil, for main thread block as parameters you get error, if something happened during saving background operation and array of results from background operation but in main thread context:
+
+`- (void)executeOperation:(BackroundOperationWithResultBlock)backgroundOperation mainThreadOperation:(MainThreadOperationWithResultBlock)mainThreadOperation`
