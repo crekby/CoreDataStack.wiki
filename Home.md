@@ -18,4 +18,6 @@ It contains next elements:
 
 Both context should be watching on the same persistence store coordinator. Background context should be used only for making changes to your data, for using your data in UI elements you should use Main Thread context. This practice is mandatory to avoid merge conflicts.
 
-After executing operation in background context, it's saves changes and then merge this changes into main thread context 
+After executing operation in background context, it's saves changes and then merge this changes into main thread context. If some changes ware made in main thread context they will be reverted. Saving main thread context explicitly will crash application.
+
+You can see usage examples on this [[page|usage-page]]
