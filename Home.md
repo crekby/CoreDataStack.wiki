@@ -20,4 +20,4 @@ Both context should be watching on the same persistence store coordinator. Backg
 
 After executing operation in background context, it's saves changes and then merge this changes into main thread context. If some changes ware made in main thread context they will be reverted. Saving main thread context explicitly will crash application.
 
-You can see usage examples on this [[page|Usage]]
+You can see usage examples on this [[page|Usage]].
