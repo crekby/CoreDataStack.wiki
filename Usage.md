@@ -24,3 +24,14 @@ You have several chooses for executing operations, you can execute blocks separa
 Or you can execute first operation in a background thread context and pass results to main context with next method, as background block parameter you get background context, and you should return NSArray of result or nil, for main thread block as parameters you get error, if something happened during saving background operation and array of results from background operation but in main thread context:
 
 `- (void)executeOperation:(BackroundOperationWithResultBlock)backgroundOperation mainThreadOperation:(MainThreadOperationWithResultBlock)mainThreadOperation`
+
+For example:
+        
+        [manager executeOperation:^id(NSManagedObjectContext *context) {
+           NSPredicate *predicate = [NSPredicate predicateWithFormat:@"%K == %@", @"property", @"1"];
+           NSFetchRequest *request = [NSFetchRequest fetchRequestWithEntityName:@"Test"];
+           request.predicate = predicate;
+           return [context executeFetchRequest:request error:nil];
+        } mainThreadOperation:^void(NSError *error, id result) {
+           //use result for UI elements
+        }];
