@@ -12,7 +12,7 @@ It contains next elements:
 
 2. context for changes (usually Background Thread).
 
-3. Persistence store coordinator, it should be same for this context.
+3. Persistence store coordinator, it should be same for this contexts.
 
 ### Logic Description
 
