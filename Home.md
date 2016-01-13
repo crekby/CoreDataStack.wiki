@@ -4,7 +4,7 @@
 
 CoreDataStack framework uses next Core Data Model:
 
-`Scheme (coming soon...)`
+![Scheme](http://s13.postimg.org/trn1kab7r/Untitled.png)
 
 It contains next elements:
 
