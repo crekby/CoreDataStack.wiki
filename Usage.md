@@ -21,18 +21,18 @@ In this case you should know one simple rule: **Both context must be linked with
 
 `- (void)executeMainThreadOperation:(void (^)(NSManagedObjectContext *context))mainThreadOperation`
 
-   Or you can execute first operation in a background thread context and pass results to main context with next method, as background block parameter you get background context, and you should return NSArray of result or nil, for main thread block as parameters you get error, if something happened during saving background operation and array of results from background operation but in main thread context:
+   Or you can execute first operation in a background thread context and pass results to main context with next method, as background block parameter you get background context, and you should call completion block with NSArray of result or nil, for main thread block as parameters you get error, if something happened during saving background operation and array of results from background operation but in main thread context:
 
 `- (void)executeOperation:(BackroundOperationWithResultBlock)backgroundOperation mainThreadOperation:(MainThreadOperationWithResultBlock)mainThreadOperation`
 
 For example:
         
-        [manager executeOperation:^id(NSManagedObjectContext *context) {
+        [manager executeOperation:^(NSManagedObjectContext *context, BackgroundOperationCompletionBlock completion) {
            NSPredicate *predicate = [NSPredicate predicateWithFormat:@"%K == %@", @"property", @"1"];
            NSFetchRequest *request = [NSFetchRequest fetchRequestWithEntityName:@"Test"];
            request.predicate = predicate;
-           return [context executeFetchRequest:request error:nil];
-        } mainThreadOperation:^void(NSError *error, id result) {
+           completion([context executeFetchRequest:request error:nil]);
+        } mainThreadOperation:^(NSError *error, NSArray *result) {
            //use result for UI elements
         }];
 
